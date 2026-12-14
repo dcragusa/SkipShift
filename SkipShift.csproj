@@ -1,0 +1,121 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net472</TargetFramework>
+    <AssemblyName>SkipShift</AssemblyName>
+    <RootNamespace>SkipShift</RootNamespace>
+    <LangVersion>9.0</LangVersion>
+    <GenerateAssemblyInfo>true</GenerateAssemblyInfo>
+    <Version>1.0.0</Version>
+    <Authors>dcragusa</Authors>
+    <Description>Skip a shift/day from the Hab Job Board in Hardspace: Shipbreaker, charging regular shift expenses plus an Unauthorized Sick Day Penalty.</Description>
+    <GameDir Condition="'$(GameDir)' == ''">C:\Games\Steam\steamapps\common\Hardspace Shipbreaker</GameDir>
+    <DeployToGame Condition="'$(DeployToGame)' == ''">true</DeployToGame>
+    <DebugType>portable</DebugType>
+    <DisableImplicitFrameworkReferences>true</DisableImplicitFrameworkReferences>
+    <AutomaticallyUseReferenceAssemblyPackages>false</AutomaticallyUseReferenceAssemblyPackages>
+    <FrameworkPathOverride>$(GameDir)\Shipbreaker_Data\Managed</FrameworkPathOverride>
+    <NoStdLib>true</NoStdLib>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="mscorlib">
+      <HintPath>$(GameDir)\Shipbreaker_Data\Managed\mscorlib.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="System">
+      <HintPath>$(GameDir)\Shipbreaker_Data\Managed\System.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="System.Core">
+      <HintPath>$(GameDir)\Shipbreaker_Data\Managed\System.Core.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="netstandard">
+      <HintPath>$(GameDir)\Shipbreaker_Data\Managed\netstandard.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="BepInEx">
+      <HintPath>$(GameDir)\BepInEx\core\BepInEx.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="0Harmony">
+      <HintPath>$(GameDir)\BepInEx\core\0Harmony.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="BBI.Unity.Core">
+      <HintPath>$(GameDir)\Shipbreaker_Data\Managed\BBI.Unity.Core.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="BBI.Unity.Game">
+      <HintPath>$(GameDir)\Shipbreaker_Data\Managed\BBI.Unity.Game.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Carbon.Audio">
+      <HintPath>$(GameDir)\Shipbreaker_Data\Managed\Carbon.Audio.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Carbon.Core">
+      <HintPath>$(GameDir)\Shipbreaker_Data\Managed\Carbon.Core.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Carbon.Core.Unity">
+      <HintPath>$(GameDir)\Shipbreaker_Data\Managed\Carbon.Core.Unity.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Carbon.Localization.Core">
+      <HintPath>$(GameDir)\Shipbreaker_Data\Managed\Carbon.Localization.Core.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Doozy.Engine">
+      <HintPath>$(GameDir)\Shipbreaker_Data\Managed\Doozy.Engine.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Unity.Addressables">
+      <HintPath>$(GameDir)\Shipbreaker_Data\Managed\Unity.Addressables.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Unity.ResourceManager">
+      <HintPath>$(GameDir)\Shipbreaker_Data\Managed\Unity.ResourceManager.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Unity.TextMeshPro">
+      <HintPath>$(GameDir)\Shipbreaker_Data\Managed\Unity.TextMeshPro.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine">
+      <HintPath>$(GameDir)\Shipbreaker_Data\Managed\UnityEngine.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.AudioModule">
+      <HintPath>$(GameDir)\Shipbreaker_Data\Managed\UnityEngine.AudioModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.CoreModule">
+      <HintPath>$(GameDir)\Shipbreaker_Data\Managed\UnityEngine.CoreModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.TextRenderingModule">
+      <HintPath>$(GameDir)\Shipbreaker_Data\Managed\UnityEngine.TextRenderingModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.UI">
+      <HintPath>$(GameDir)\Shipbreaker_Data\Managed\UnityEngine.UI.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.UIModule">
+      <HintPath>$(GameDir)\Shipbreaker_Data\Managed\UnityEngine.UIModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+  <Target Name="DeployPlugin" AfterTargets="Build" Condition="'$(DeployToGame)' == 'true' And Exists('$(GameDir)\BepInEx\plugins')">
+    <MakeDir Directories="$(GameDir)\BepInEx\plugins\SkipShift" />
+    <MakeDir Directories="$(GameDir)\BepInEx\plugins\SkipShift\Audio" />
+    <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(GameDir)\BepInEx\plugins\SkipShift" SkipUnchangedFiles="true" />
+    <Copy SourceFiles="$(TargetDir)$(TargetName).pdb" DestinationFolder="$(GameDir)\BepInEx\plugins\SkipShift" Condition="Exists('$(TargetDir)$(TargetName).pdb')" SkipUnchangedFiles="true" />
+    <ItemGroup>
+      <AudioFiles Include="Audio\*.wav" />
+    </ItemGroup>
+    <Copy SourceFiles="@(AudioFiles)" DestinationFolder="$(GameDir)\BepInEx\plugins\SkipShift\Audio" SkipUnchangedFiles="true" />
+  </Target>
+</Project>
